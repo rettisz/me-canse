@@ -79,6 +79,8 @@ input:focus{border-bottom-color:#f00}
 .pp.playing::after{left:12px;top:11px;width:5px;height:16px;border:0;background:#f00;box-shadow:9px 0 0 #f00}
 .wave{display:block;width:100%;height:64px;margin-top:8px;cursor:pointer;touch-action:none}
 .live.time{font-size:15px;text-align:right;color:#111}
+.scratch:not(.ready) .player{visibility:hidden}
+.scratch:not(.ready){background:#c4c4c4}
 .cover{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;z-index:4}
 .cover.gone{opacity:0;pointer-events:none;transition:opacity .5s steps(5,end)}
 .story{border:3px solid #111;transform:rotate(-2deg)}
@@ -230,13 +232,13 @@ addEventListener('resize',()=>document.querySelectorAll('.player').forEach(draw)
 // raspa y gana
 const rimg=[img('txt/raspa.png'),img('txt/raspa2.png')];
 function initScratch(sc){
-  if(sc.dataset.ok)return;const cv=sc.querySelector('.cover'),r=sc.getBoundingClientRect();if(!r.width)return;
+  if(sc.dataset.ok)return;const cv=sc.querySelector('.cover'),r={width:sc.offsetWidth,height:sc.offsetHeight};if(!r.width)return;
   sc.dataset.ok=1;const dpr=devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;
   const x=cv.getContext('2d');x.scale(dpr,dpr);
   x.fillStyle='#c4c4c4';x.fillRect(0,0,r.width,r.height);
   for(let i=0;i<r.width*r.height/18;i++){x.fillStyle=Math.random()<.5?'#d8d8d8':'#adadad';x.fillRect(Math.random()*r.width,Math.random()*r.height,2,2);}
   Promise.all(rimg).then(([a,b])=>{const w1=Math.min(r.width*.8,a.width/2),h1=a.height*w1/a.width,w2=Math.min(r.width*.7,b.width/2),h2=b.height*w2/b.width,y0=(r.height-h1-h2)/2;
-    x.drawImage(a,(r.width-w1)/2,y0,w1,h1);x.drawImage(b,(r.width-w2)/2,y0+h1,w2,h2);}).catch(()=>{});
+    x.drawImage(a,(r.width-w1)/2,y0,w1,h1);x.drawImage(b,(r.width-w2)/2,y0+h1,w2,h2);}).catch(()=>{}).then(()=>sc.classList.add('ready'));
   let down=false,cnt=0,last=null,dist=0,pp=[0,0];
   const pos=e=>{const b=cv.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top];};
   const scr=p=>{if(!last)pp=p;x.globalCompositeOperation='destination-out';x.lineWidth=46;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(...(last||p));x.lineTo(...p);x.stroke();last=p;
@@ -280,7 +282,9 @@ document.getElementById('share').addEventListener('click',async()=>{
   const a=document.createElement('a');a.href=URL.createObjectURL(storyBlob);a.download='mecanse-historia.png';document.body.appendChild(a);a.click();a.remove();
   hint.textContent='si no se descargó, mantén apretada la imagen y guárdala';
 });
-const _go=go; go=function(i){_go(i); if(i===S.length-1&&!storyBlob&&nombre)prepararHistoria(); setTimeout(()=>{S[cur].querySelectorAll('.scratch').forEach(initScratch);S[cur].querySelectorAll('.player').forEach(draw);},1300);};
+const _go=go; go=function(i){_go(i); if(i===S.length-1&&!storyBlob&&nombre)prepararHistoria(); S[cur].querySelectorAll('.scratch').forEach(initScratch);setTimeout(()=>S[cur].querySelectorAll('.player').forEach(draw),900);};
+document.querySelectorAll('.scratch').forEach(initScratch);
+addEventListener('load',()=>document.querySelectorAll('.scratch').forEach(initScratch));
 go(0);
 }
 </script>
