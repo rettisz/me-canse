@@ -65,6 +65,22 @@ input{width:86%;font:inherit;font-size:28px;text-align:center;border:0;border-bo
 input:focus{border-bottom-color:#f00}
 .imgbtn{background:none;border:0;width:62%;cursor:pointer}
 
+
+.card-wrap{width:100%}
+.scratch{position:relative;width:100%;border:3px solid #111;transform:rotate(-1deg);background:#fff}
+.player{padding:12px 12px 6px}
+.row{display:flex;align-items:center;gap:12px;padding:2px 0;cursor:pointer}
+.row .tt{flex:1;display:flex}
+.row .tt .t{height:48px;width:auto;max-width:100%}
+.player[data-track=mecanse] .row .tt .t{height:62px}
+.row.on .tt .t{filter:invert(14%) sepia(97%) saturate(7400%) hue-rotate(358deg) brightness(104%)}
+.pp{flex:none;width:42px;height:42px;border:3px solid #f00;border-radius:50%;background:#fff;position:relative;cursor:pointer}
+.pp::after{content:"";position:absolute;left:15px;top:11px;border-left:14px solid #f00;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.pp.playing::after{left:12px;top:11px;width:5px;height:16px;border:0;background:#f00;box-shadow:9px 0 0 #f00}
+.wave{display:block;width:100%;height:64px;margin-top:8px;cursor:pointer;touch-action:none}
+.live.time{font-size:15px;text-align:right;color:#111}
+.cover{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;z-index:4}
+.cover.gone{opacity:0;pointer-events:none;transition:opacity .5s steps(5,end)}
 .story{border:3px solid #111;transform:rotate(-2deg)}
 .live.hint{font-size:15px;color:#888;min-height:1.2em}
 .shake{animation:shk .4s steps(4,end)} @keyframes shk{25%{transform:translateX(-10px)}50%{transform:translateX(10px)}75%{transform:translateX(-6px)}}
@@ -91,15 +107,29 @@ input:focus{border-bottom-color:#f00}
 <section class="s tr-wipe" data-i="2" aria-label="diapositiva 3"><div class="a bounce" style="--d:0.15s;width:76%;"><div class="t baila" role="img" aria-label="pero tengo un regalito" style="--img:url(txt/pero.webp);aspect-ratio:492/280"></div></div>
   <div class="a zoom" style="--d:0.7s;"><img class="ph wob" src="img/pulgar.webp" alt="renzo con el pulgar arriba" style="max-height:46dvh"></div></section>
 <section class="s tr-dis" data-i="3" aria-label="diapositiva 4"><div class="a drop" style="--d:0.1s;width:82%;"><div class="t " role="img" aria-label="escucha mE caNSé ahora mismo" style="--img:url(txt/escucha.webp);aspect-ratio:607/210"></div></div>
-  <div class="a fly-r stack" style="--d:.5s">
-    <img class="ph wob2" src="img/vendedor.webp" alt="renzo presentando el botón" style="max-height:52dvh">
-    <a class="btn b1" href="https://untitled.stream/library/project/Xf2zoF88nlrsZupJHhg1Q" target="_blank" rel="noopener" aria-label="escuchar mE caNSé ahora en Untitled"><div class="t" style="--img:url(txt/btn1.webp);aspect-ratio:460/256"></div></a>
-  </div></section>
+  <div class="a zoom card-wrap" style="--d:.5s">
+    <div class="scratch">
+      <div class="player" data-track="mecanse">
+        <div class="row on" data-track="mecanse"><button class="pp" type="button" aria-label="reproducir mE caNSé"></button><div class="tt"><div class="t" role="img" aria-label="mE caNSé" style="--img:url(txt/t_mecanse.webp);aspect-ratio:358/135"></div></div></div>
+        <canvas class="wave" aria-label="onda de la canción"></canvas>
+        <p class="time live">0:00</p>
+      </div>
+      <canvas class="cover" aria-label="raspa aquí"></canvas>
+    </div>
+  </div>
+  <div class="a fly-r" style="--d:1.0s;"><img class="ph wob2" src="img/vendedor.webp" alt="renzo presentando" style="max-height:30dvh"></div></section>
 <section class="s tr-zoom" data-i="4" aria-label="diapositiva 5"><div class="a fly-l" style="--d:0.1s;"><img class="ph wob" src="img/yo.webp" alt="renzo señalándose" style="max-height:50dvh"></div>
   <div class="a pum" style="--d:0.8s;width:84%;"><div class="t baila" role="img" aria-label="espera espera, hay algo más" style="--img:url(txt/espera.webp);aspect-ratio:575/244"></div></div></section>
-<section class="s tr-wipe" data-i="5" aria-label="diapositiva 6"><div class="a fly-r stack" style="--d:.1s">
-    <img class="ph wob2" src="img/escritorio.webp" alt="renzo en su escritorio dándote la mano" style="max-height:56dvh">
-    <a class="btn b2" href="https://untitled.stream/library/project/jcrNX0Pl9vVp6IV1hQZAs" target="_blank" rel="noopener" aria-label="escuchar otro regalito en Untitled"><div class="t" style="--img:url(txt/btn2.webp);aspect-ratio:474/240"></div></a>
+<section class="s tr-wipe" data-i="5" aria-label="diapositiva 6"><div class="a drop" style="--d:0.1s;width:84%;"><div class="t baila" role="img" aria-label="NO SALDRÁN!!!" style="--img:url(txt/nosaldran.webp);aspect-ratio:829/216"></div></div>
+  <div class="a zoom card-wrap" style="--d:.5s">
+    <div class="scratch">
+      <div class="player" data-track="mototaxi">
+        <div class="row" data-track="mototaxi"><button class="pp" type="button" aria-label="reproducir mototaxi"></button><div class="tt"><div class="t" role="img" aria-label="moToTaxi???" style="--img:url(txt/t_mototaxi.webp);aspect-ratio:381/117"></div></div></div><div class="row" data-track="adn"><button class="pp" type="button" aria-label="reproducir adn"></button><div class="tt"><div class="t" role="img" aria-label="aDN???" style="--img:url(txt/t_adn.webp);aspect-ratio:248/117"></div></div></div><div class="row" data-track="despacito"><button class="pp" type="button" aria-label="reproducir despacito"></button><div class="tt"><div class="t" role="img" aria-label="deSPaCiTo???" style="--img:url(txt/t_despacito.webp);aspect-ratio:402/117"></div></div></div><div class="row" data-track="lesbiana"><button class="pp" type="button" aria-label="reproducir lesbiana"></button><div class="tt"><div class="t" role="img" aria-label="LesBiaNa???" style="--img:url(txt/t_lesbiana.webp);aspect-ratio:370/117"></div></div></div><div class="row" data-track="odiame"><button class="pp" type="button" aria-label="reproducir odiame"></button><div class="tt"><div class="t" role="img" aria-label="oDiaMe:(" style="--img:url(txt/t_odiame.webp);aspect-ratio:276/117"></div></div></div>
+        <canvas class="wave" aria-label="onda de la canción"></canvas>
+        <p class="time live">0:00</p>
+      </div>
+      <canvas class="cover" aria-label="raspa aquí"></canvas>
+    </div>
   </div></section>
 <section class="s tr-dis" data-i="6" aria-label="diapositiva 7"><div class="a drop" style="--d:0.1s;width:80%;"><div class="t " role="img" aria-label="gracias por esperar." style="--img:url(txt/gracias.webp);aspect-ratio:632/130"></div></div>
   <div class="a fly-l" style="--d:0.6s"><p class="live n2">en serio, <span class="nombre"></span>.</p></div>
@@ -151,16 +181,74 @@ f.addEventListener('submit',e=>{
 document.getElementById('next').onclick=()=>go(cur+1);
 document.getElementById('prev').onclick=()=>go(cur-1);
 document.getElementById('deck').addEventListener('click',e=>{
-  if(cur===0||e.target.closest('a,button,input,form'))return;
+  if(cur===0||e.target.closest('a,button,input,form,.scratch'))return;
   if(e.clientX>innerWidth*0.35)go(cur+1);else go(cur-1);
 });
 let x0=null;
-addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+addEventListener('touchstart',e=>{x0=e.target.closest('.scratch')?null:e.touches[0].clientX},{passive:true});
 addEventListener('touchend',e=>{if(x0===null||cur===0)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1));});
 addEventListener('keydown',e=>{if(cur===0)return;if(e.key==='ArrowRight'||e.key===' ')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+const img=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src;});
+const PK={"mecanse": {"p": [0.34, 0.32, 0.3, 0.74, 0.92, 0.7, 0.77, 0.69, 0.63, 0.97, 0.89, 0.76, 0.75, 0.72, 0.68, 0.73, 0.57, 0.89, 0.72, 0.79, 0.68, 0.61, 0.92, 0.95, 0.85, 0.69, 0.77, 0.67, 0.61, 0.51, 0.96, 0.8, 0.87, 0.73, 0.78, 0.79, 1.0, 0.91, 0.84, 0.8, 0.79, 0.66, 0.97, 0.89, 0.97, 0.73, 0.84, 0.73, 0.78, 0.86, 0.97, 0.83, 0.86, 0.75, 0.77, 0.88, 0.85, 0.91, 0.74, 0.79, 0.69, 0.61, 0.91, 0.91, 0.86, 0.69, 0.76, 0.69, 0.66, 0.51, 0.91, 0.79, 0.57, 0.58, 0.66, 0.78, 0.96, 0.89, 0.69, 0.81, 0.7, 0.54, 0.86, 0.59, 0.33, 0.38, 0.31, 0.35, 0.06, 0.0], "d": 64.8}, "mototaxi": {"p": [0.51, 0.93, 0.93, 0.73, 0.12, 0.92, 0.91, 0.93, 0.27, 0.81, 0.91, 0.83, 0.93, 0.93, 0.85, 0.25, 0.82, 0.91, 0.91, 0.64, 0.75, 0.93, 0.88, 0.87, 0.93, 0.91, 0.33, 0.69, 0.9, 0.94, 0.67, 0.59, 0.89, 0.88, 0.88, 0.94, 0.93, 0.55, 0.58, 0.91, 0.93, 0.79, 0.27, 0.25, 0.29, 0.61, 0.98, 0.94, 0.69, 0.38, 0.91, 1.0, 0.96, 0.27, 0.94, 0.99, 0.9, 1.0, 0.96, 0.81, 0.26, 0.99, 0.96, 0.95, 0.55, 0.82, 0.98, 0.93, 0.97, 0.96, 0.91, 0.26, 0.75, 0.93, 1.0, 0.67, 0.7, 0.96, 0.97, 0.97, 0.97, 0.92, 0.48, 0.73, 0.96, 0.2, 0.19, 0.18, 0.16, 0.06], "d": 32.1}, "adn": {"p": [0.0, 0.09, 0.13, 0.14, 0.18, 0.16, 0.54, 0.91, 0.77, 0.91, 0.77, 0.92, 0.73, 0.65, 0.9, 0.8, 0.54, 0.51, 0.93, 0.8, 0.93, 0.81, 0.93, 0.77, 0.67, 0.92, 0.82, 0.94, 0.94, 0.99, 0.92, 0.97, 0.93, 0.97, 0.9, 0.81, 0.98, 0.88, 0.96, 0.85, 1.0, 0.91, 0.98, 0.93, 0.98, 0.93, 0.85, 0.94, 0.76, 0.29, 0.46, 0.92, 0.76, 0.92, 0.76, 0.92, 0.75, 0.62, 0.89, 0.78, 0.94, 0.89, 0.93, 0.81, 0.92, 0.8, 0.93, 0.8, 0.64, 0.93, 0.35, 0.21, 0.43, 0.98, 0.91, 0.97, 0.93, 0.96, 0.92, 0.79, 0.99, 0.9, 0.94, 0.84, 0.99, 0.94, 0.98, 0.95, 0.97, 0.95], "d": 28.0}, "despacito": {"p": [0.73, 0.67, 0.58, 0.66, 0.5, 0.52, 0.85, 0.66, 0.69, 0.75, 0.7, 0.61, 0.69, 0.57, 0.58, 0.77, 0.8, 0.68, 0.72, 0.72, 0.81, 0.83, 0.79, 0.64, 0.68, 0.61, 0.7, 0.48, 0.3, 0.18, 0.79, 0.83, 0.68, 0.64, 0.56, 0.56, 1.0, 0.77, 0.72, 0.75, 0.72, 0.65, 0.76, 0.59, 0.63, 0.85, 0.8, 0.8, 0.69, 0.66, 0.62, 0.83, 0.75, 0.63, 0.66, 0.59, 0.47, 0.0, 0.24, 0.33, 0.83, 0.74, 0.64, 0.68, 0.65, 0.57, 0.82, 0.61, 0.71, 0.75, 0.68, 0.58, 0.72, 0.58, 0.6, 0.86, 0.74, 0.68, 0.66, 0.67, 0.64, 0.84, 0.75, 0.7, 0.7, 0.7, 0.61, 0.27, 0.08, 0.01], "d": 21.0}, "lesbiana": {"p": [0.6, 0.9, 0.92, 0.69, 0.85, 0.8, 0.95, 0.64, 0.92, 0.85, 0.82, 0.77, 0.78, 1.0, 0.62, 0.88, 0.79, 0.94, 0.66, 0.86, 0.94, 0.67, 0.87, 0.76, 0.98, 0.51, 0.38, 0.36, 0.38, 0.79, 0.79, 1.0, 0.64, 0.9, 0.78, 0.9, 0.67, 0.84, 0.97, 0.66, 0.86, 0.8, 0.96, 0.63, 0.91, 0.83, 0.75, 0.81, 0.78, 0.97, 0.64, 0.92, 0.79, 0.87, 0.71, 0.81, 0.99, 0.59, 0.3, 0.34, 0.3, 0.3, 0.32, 0.26, 0.25, 0.31, 0.32, 0.27, 0.3, 0.33, 0.32, 0.28, 0.74, 0.79, 0.99, 0.63, 0.89, 0.76, 0.95, 0.63, 0.87, 0.91, 0.65, 0.41, 0.41, 0.39, 0.52, 0.91, 0.84, 0.8], "d": 30.4}, "odiame": {"p": [0.66, 0.69, 0.82, 0.7, 0.75, 0.82, 0.88, 0.71, 0.78, 0.68, 0.74, 0.63, 0.86, 0.75, 0.68, 0.74, 0.83, 0.97, 0.86, 0.71, 0.71, 0.72, 0.72, 0.81, 0.66, 0.8, 0.72, 0.85, 0.85, 0.67, 0.67, 0.75, 0.7, 0.9, 0.69, 0.79, 0.82, 1.0, 0.8, 0.81, 0.66, 0.85, 0.66, 0.82, 0.68, 0.8, 0.76, 0.79, 0.76, 0.75, 0.68, 0.71, 0.66, 0.86, 0.71, 0.72, 0.72, 0.86, 0.93, 0.87, 0.69, 0.69, 0.74, 0.78, 0.74, 0.65, 0.78, 0.76, 0.82, 0.85, 0.64, 0.71, 0.7, 0.72, 0.86, 0.67, 0.77, 0.89, 0.96, 0.84, 0.77, 0.68, 0.86, 0.71, 0.82, 0.67, 0.77, 0.79, 0.65, 0.2], "d": 22.0}};
+const au=new Audio();au.preload='none';
+let curP=null;
+function fmt(s){s=Math.max(0,s|0);return (s/60|0)+':'+String(s%60).padStart(2,'0');}
+function draw(pl){
+  const c=pl.querySelector('.wave'),k=pl.dataset.track,pk=PK[k].p,dpr=devicePixelRatio||1;
+  const w=c.clientWidth,h=c.clientHeight;if(!w)return;
+  if(c.width!==w*dpr){c.width=w*dpr;c.height=h*dpr;}
+  const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);
+  const n=pk.length,bw=w/n,prog=(curP===pl&&au.duration)?au.currentTime/au.duration:0;
+  for(let i=0;i<n;i++){
+    const v=Math.max(.06,pk[i]),bh=v*(h-6),j=((i*37)%7-3)*.6;
+    x.fillStyle=(i/n<prog)?'#f00':'#111';
+    x.fillRect(i*bw+1,(h-bh)/2+j,Math.max(1.5,bw-2.2),bh);
+  }
+  pl.querySelector('.time').textContent=(curP===pl?fmt(au.currentTime):'0:00')+' / '+fmt(PK[k].d);
+}
+function setTrack(pl,k){
+  pl.dataset.track=k;
+  pl.querySelectorAll('.row').forEach(r=>r.classList.toggle('on',r.dataset.track===k));
+}
+function syncBtns(){document.querySelectorAll('.row').forEach(r=>{const pl=r.closest('.player');r.querySelector('.pp').classList.toggle('playing',curP===pl&&pl.dataset.track===r.dataset.track&&!au.paused);});}
+function play(pl,k){
+  if(curP&&curP!==pl){const o=curP;curP=null;draw(o);}
+  const src='audio/'+k+'.mp3';
+  if(curP===pl&&pl.dataset.track===k&&au.src.endsWith(src)){au.paused?au.play():au.pause();return;}
+  setTrack(pl,k);curP=pl;au.src=src;au.play().catch(()=>{});
+}
+document.querySelectorAll('.player').forEach(pl=>{
+  pl.querySelectorAll('.row').forEach(r=>r.addEventListener('click',e=>{e.stopPropagation();play(pl,r.dataset.track);}));
+  const wv=pl.querySelector('.wave');
+  wv.addEventListener('pointerdown',e=>{e.stopPropagation();const k=pl.dataset.track;if(curP!==pl||!au.src.endsWith('audio/'+k+'.mp3')){play(pl,k);}
+    const r=wv.getBoundingClientRect(),f=(e.clientX-r.left)/r.width;const go2=()=>{if(au.duration)au.currentTime=f*au.duration;};au.duration?go2():au.addEventListener('loadedmetadata',go2,{once:true});});
+  draw(pl);
+});
+['play','pause','ended'].forEach(ev=>au.addEventListener(ev,syncBtns));
+(function loop(){if(curP)draw(curP);requestAnimationFrame(loop);})();
+addEventListener('resize',()=>document.querySelectorAll('.player').forEach(draw));
+// raspa y gana
+const rimg=[img('txt/raspa.png'),img('txt/raspa2.png')];
+function initScratch(sc){
+  if(sc.dataset.ok)return;const cv=sc.querySelector('.cover'),r=sc.getBoundingClientRect();if(!r.width)return;
+  sc.dataset.ok=1;const dpr=devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;
+  const x=cv.getContext('2d');x.scale(dpr,dpr);
+  x.fillStyle='#c4c4c4';x.fillRect(0,0,r.width,r.height);
+  for(let i=0;i<r.width*r.height/18;i++){x.fillStyle=Math.random()<.5?'#d8d8d8':'#adadad';x.fillRect(Math.random()*r.width,Math.random()*r.height,2,2);}
+  Promise.all(rimg).then(([a,b])=>{const w1=Math.min(r.width*.8,a.width/2),h1=a.height*w1/a.width,w2=Math.min(r.width*.7,b.width/2),h2=b.height*w2/b.width,y0=(r.height-h1-h2)/2;
+    x.drawImage(a,(r.width-w1)/2,y0,w1,h1);x.drawImage(b,(r.width-w2)/2,y0+h1,w2,h2);}).catch(()=>{});
+  let down=false,cnt=0,last=null,dist=0,pp=[0,0];
+  const pos=e=>{const b=cv.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top];};
+  const scr=p=>{if(!last)pp=p;x.globalCompositeOperation='destination-out';x.lineWidth=46;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(...(last||p));x.lineTo(...p);x.stroke();last=p;
+    dist+=Math.hypot(p[0]-pp[0],p[1]-pp[1]);pp=p;
+    if(++cnt%12===0){let f=0;try{const d=x.getImageData(0,0,cv.width,cv.height).data;let t=0,c=0;for(let i=3;i<d.length;i+=64){t++;if(d[i]<40)c++;}f=c/t;}catch(e){f=dist*46/(r.width*r.height)*.6;}if(f>.5)cv.classList.add('gone');}};
+  cv.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();down=true;last=null;cv.setPointerCapture(e.pointerId);scr(pos(e));});
+  cv.addEventListener('pointermove',e=>{if(down)scr(pos(e));});
+  ['pointerup','pointercancel'].forEach(ev=>cv.addEventListener(ev,()=>{down=false;last=null;}));
+  cv.addEventListener('click',e=>e.stopPropagation());
+}
 const prev=document.getElementById('prev'), hint=document.getElementById('hint');
 let storyBlob=null;
-const img=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src;});
 async function hacerHistoria(){
   const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
   x.fillStyle='#fff';x.fillRect(0,0,1080,1920);
@@ -192,7 +280,7 @@ document.getElementById('share').addEventListener('click',async()=>{
   const a=document.createElement('a');a.href=URL.createObjectURL(storyBlob);a.download='mecanse-historia.png';document.body.appendChild(a);a.click();a.remove();
   hint.textContent='si no se descargó, mantén apretada la imagen y guárdala';
 });
-const _go=go; go=function(i){_go(i); if(i===S.length-1&&!storyBlob&&nombre)prepararHistoria();};
+const _go=go; go=function(i){_go(i); if(i===S.length-1&&!storyBlob&&nombre)prepararHistoria(); setTimeout(()=>{S[cur].querySelectorAll('.scratch').forEach(initScratch);S[cur].querySelectorAll('.player').forEach(draw);},1300);};
 go(0);
 }
 </script>
